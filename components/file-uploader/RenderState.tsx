@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { CloudUploadIcon, ImageIcon, XIcon } from "lucide-react";
+import { CloudUploadIcon, ImageIcon, Loader2, XIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import Image from "next/image";
 
@@ -38,7 +38,15 @@ export function RenderErrorState() {
   )
 }
 
-export default function RenderUploadedState({ previewURL }: { previewURL: string }) {
+export default function RenderUploadedState({
+  previewURL,
+  isDeleting,
+  handleRemoveFile
+}: {
+  previewURL: string;
+  isDeleting: boolean;
+  handleRemoveFile: () => void;
+}) {
   return (
     <div>
       <Image
@@ -51,8 +59,14 @@ export default function RenderUploadedState({ previewURL }: { previewURL: string
         variant="destructive"
         size='icon'
         className={cn('absolute top-4 right-4')}
+        onClick={handleRemoveFile}
+        disabled={isDeleting}
       >
-        <XIcon className="size-4 " />
+        {isDeleting ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <XIcon className="size-4 " />
+        )}
       </Button>
     </div>
   )
